@@ -43,3 +43,11 @@ The website can also export a timestamped PNG. Opening a link refreshes prices. 
 Research only. No execution, custody, referral attribution or signing. Market text is untrusted. Never include account information in queries. Hosted requests go through Filltrace on Cloudflare. Local stdio reads public Polymarket Gamma and CLOB endpoints directly. Search phrases are transmitted to the public data provider. Availability depends on upstream access. Respect provider terms and regional restrictions.
 
 Treat snapshots as stale after 30 seconds. Liquidity can change immediately. Partial depth, unknown fees or a price limit can prevent a full estimate. Passive fills are conditional. This independent tool is unaffiliated with Polymarket.
+
+## Hosted builder simulation
+
+On the hosted endpoint only, `compare_execution` and `audit_execution_cost` also return `builder_preview`. This reads the public Polymarket Predictions builder rate schedule. No keys, order signatures, trade attribution or exchange writes are involved. Local npm 1.0.0 continues to provide venue estimates only.
+
+- Check `state`, `checked_at`, `book_time` and the execution estimate status. Treat missing rates as unknown. Discard book estimates after 30 seconds.
+- Rates are in basis points. A hypothetical taker fee equals modeled notional times taker basis points divided by 10,000. The hypothetical total adds this fee to the estimated buy cost or subtracts it from sell proceeds. The conditional maker fee assumes the entire passive order fills.
+- `earned` and `attributed_volume` apply only to this simulation and always equal zero. They are not account metrics. Eligibility is unverified. [Polymarket's fee terms](https://docs.polymarket.com/programs/builders/fees) address automated and self-referred trading activity. Never interpret a simulation as authorization to trade.
