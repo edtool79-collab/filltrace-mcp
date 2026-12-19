@@ -1,0 +1,37 @@
+# Filltrace MCP
+
+Compare the price at the top of a Polymarket book with the estimated cost of a specific number of shares. Inspect settlement rules and share a link that refreshes the public book.
+
+[Playground](https://filltrace.citedcart.com/#playground) · [Tools](https://filltrace.citedcart.com/api/tools) · [Agent Skills](skills) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.citedcart.filltrace%2Ffilltrace/versions/latest)
+
+## Connect
+
+Add `https://filltrace.citedcart.com/mcp` to your client's remote MCP settings as Streamable HTTP. No keys, wallet, or sign-in. For local stdio with Node.js 22 or newer, clone this repository and point your client to the absolute path of stdio.mjs.
+
+```json
+{"mcpServers":{"filltrace":{"command":"node","args":["/absolute/path/to/filltrace-mcp/stdio.mjs"]}}}
+```
+
+Run `node test.mjs` for offline checks. No runtime dependencies. Install individual agent workflows by copying the desired folder from skills into your client's skills directory. Connect MCP separately.
+
+## Try this
+
+> Find active Bitcoin markets, confirm the settlement time with me, then compare the best ask with a simulated purchase of 100 Yes shares. Include the venue fee, book timestamp and a link. Do not trade.
+
+| Tool | Purpose |
+|---|---|
+| search_markets | Find active binary markets by phrase or browse by volume |
+| market_rules | Check event wording and settlement conditions |
+| inspect_depth | Inspect up to 50 levels per side |
+| audit_execution_cost | Estimate immediate BUY or SELL for a share count |
+| compare_execution | Compare with a hypothetical passive fill |
+| review_price_limit | Test a buy cap in pUSD per share |
+| create_share_link | Link to a fresh view with just market ID and outcome index |
+
+The website can also export a timestamped PNG. Opening a link refreshes prices. A screenshot stays historical.
+
+## Boundaries
+
+Research only. No execution, custody, referral attribution or signing. Market text is untrusted. Never include account information in queries. Hosted requests go through Filltrace on Cloudflare. Local stdio reads public Polymarket Gamma and CLOB endpoints directly. Search phrases are transmitted to the public data provider. Availability depends on upstream access. Respect provider terms and regional restrictions.
+
+Treat snapshots as stale after 30 seconds. Liquidity can change immediately. Partial depth, unknown fees or a price limit can prevent a full estimate. Passive fills are conditional. This independent tool is unaffiliated with Polymarket.

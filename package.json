@@ -1,0 +1,39 @@
+{
+  "name": "filltrace-mcp",
+  "version": "1.0.0",
+  "description": "Read-only Polymarket research MCP server with depth, fee simulations, resolution rules and agent skills",
+  "type": "module",
+  "bin": {
+    "filltrace-mcp": "stdio.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "files": [
+    "stdio.mjs",
+    "core.mjs",
+    "rpc.mjs",
+    "skills",
+    "server.json",
+    "test.mjs",
+    "worker.mjs"
+  ],
+  "homepage": "https://filltrace.citedcart.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edtool79-collab/filltrace-mcp.git"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "polymarket",
+    "prediction-markets",
+    "agent-skills",
+    "orderbook"
+  ],
+  "mcpName": "com.citedcart.filltrace/filltrace"
+}
