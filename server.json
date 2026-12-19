@@ -2,12 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.citedcart.filltrace/filltrace",
   "description": "Read-only Polymarket search, resolution rules, order book depth, fee estimates and price checks.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://filltrace.citedcart.com",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://filltrace.citedcart.com/mcp"
     }
-  ]
+  ],
+  "title": "Filltrace",
+  "repository": {
+    "url": "https://github.com/edtool79-collab/filltrace-mcp",
+    "source": "github"
+  }
 }
