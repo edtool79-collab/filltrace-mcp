@@ -12,6 +12,14 @@ Add `https://filltrace.citedcart.com/mcp` to your client's remote MCP settings a
 {"mcpServers":{"filltrace":{"command":"node","args":["/absolute/path/to/filltrace-mcp/stdio.mjs"]}}}
 ```
 
+Alternatively, use [npm](https://www.npmjs.com/package/filltrace-mcp) with the published version pinned.
+
+```json
+{"mcpServers":{"filltrace":{"command":"npx","args":["-y","filltrace-mcp@1.0.0"]}}}
+```
+
+[Download all three skills](https://filltrace.citedcart.com/Filltrace-Skills.zip) or browse the [discovery index](https://filltrace.citedcart.com/.well-known/agent-skills/index.json).
+
 Run `node test.mjs` for offline checks. No runtime dependencies. Install individual agent workflows by copying the desired folder from skills into your client's skills directory. Connect MCP separately.
 
 ## Try this
