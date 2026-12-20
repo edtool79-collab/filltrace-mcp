@@ -7,6 +7,8 @@
 
 What if the best ask is 50¢ but only 60 shares are available at that price? If the next 40 cost 53¢, 100 shares average 51.2¢ before fees. Filltrace shows this difference across several sizes on a single public order book.
 
+[Register interest in the separate manual review pilot](https://filltrace.citedcart.com/early-access/). The MCP tools remain read-only. No personal or wallet information belongs in public issues.
+
 ### Try it with an AI agent
 
 Connect the hosted endpoint below and paste this prompt.
