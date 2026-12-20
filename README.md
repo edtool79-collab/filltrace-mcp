@@ -1,6 +1,7 @@
 # Filltrace MCP
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-edtool79-collab-filltrace-mcp-21d143eb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-edtool79-collab-filltrace-mcp-21d143eb)
+[![Filltrace MCP connector](https://glama.ai/mcp/connectors/com.citedcart.filltrace/filltrace/badges/score.svg)](https://glama.ai/mcp/connectors/com.citedcart.filltrace/filltrace)
 
 **[Try the Polymarket slippage and fee calculator →](https://filltrace.citedcart.com/api/from/github)** · No sign-in, wallet or install.
 
@@ -69,3 +70,7 @@ On the hosted endpoint only, `compare_execution` and `audit_execution_cost` also
 Ask your agent to compare 100 shares with nearby sizes on a single order book snapshot. Hosted `compare_execution` includes `size_comparison.rows` on fresh books. For a request of 100 shares the comparison covers 50, 100, 200 and 500 shares. The selected row marks the input. Only rows with full depth have a numeric total. Per-share estimates include venue fees and exclude hypothetical builder fees. Incomplete depth or old data cannot support an executable quote.
 
 [Open the mobile comparison](https://filltrace.citedcart.com/#playground) or use the hosted MCP endpoint. Local npm 1.0.0 retains the original single-size behavior.
+
+## Glama listing
+
+Filltrace is listed on [Glama](https://glama.ai/mcp/connectors/com.citedcart.filltrace/filltrace), where you can browse its tools, check its quality score, and test the server online using the [MCP Inspector](https://glama.ai/mcp/inspector) before installing it.
