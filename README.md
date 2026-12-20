@@ -2,7 +2,17 @@
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-edtool79-collab-filltrace-mcp-21d143eb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-edtool79-collab-filltrace-mcp-21d143eb)
 
-Compare the price at the top of a Polymarket book with the estimated cost of a specific number of shares. Inspect settlement rules and share a link that refreshes the public book.
+**[Try the Polymarket slippage and fee calculator →](https://filltrace.citedcart.com/api/from/github)** · No sign-in, wallet or install.
+
+What if the best ask is 50¢ but only 60 shares are available at that price? If the next 40 cost 53¢, 100 shares average 51.2¢ before fees. Filltrace shows this difference across several sizes on a single public order book.
+
+### Try it with an AI agent
+
+Connect the hosted endpoint below and paste this prompt.
+
+> Find an active market on a topic I choose. Ask me to confirm the exact market, outcome, side and number of shares. Use compare_execution once. Show the best price, average, depth cost, venue fee and book time. Flag any size that cannot be fully covered. Include manual_review.url if present so I can check a new limit myself. Never sign or place an order.
+
+The hosted service returns a fresh review link containing only the market and outcome. The reader chooses a new side and size. The local npm version works independently and does not include this hosted feature.
 
 [Playground](https://filltrace.citedcart.com/#playground) · [Tools](https://filltrace.citedcart.com/api/tools) · [Agent Skills](skills) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.citedcart.filltrace%2Ffilltrace/versions/latest)
 
