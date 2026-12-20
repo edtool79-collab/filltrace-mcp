@@ -1,5 +1,7 @@
 # Filltrace MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-edtool79-collab-filltrace-mcp-21d143eb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-edtool79-collab-filltrace-mcp-21d143eb)
+
 Compare the price at the top of a Polymarket book with the estimated cost of a specific number of shares. Inspect settlement rules and share a link that refreshes the public book.
 
 [Playground](https://filltrace.citedcart.com/#playground) · [Tools](https://filltrace.citedcart.com/api/tools) · [Agent Skills](skills) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/com.citedcart.filltrace%2Ffilltrace/versions/latest)
