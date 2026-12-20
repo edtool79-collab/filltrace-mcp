@@ -51,3 +51,9 @@ On the hosted endpoint only, `compare_execution` and `audit_execution_cost` also
 - Check `state`, `checked_at`, `book_time` and the execution estimate status. Treat missing rates as unknown. Discard book estimates after 30 seconds.
 - Rates are in basis points. A hypothetical taker fee equals modeled notional times taker basis points divided by 10,000. The hypothetical total adds this fee to the estimated buy cost or subtracts it from sell proceeds. The conditional maker fee assumes the entire passive order fills.
 - `earned` and `attributed_volume` apply only to this simulation and always equal zero. They are not account metrics. Eligibility is unverified. [Polymarket's fee terms](https://docs.polymarket.com/programs/builders/fees) address automated and self-referred trading activity. Never interpret a simulation as authorization to trade.
+
+## Compare costs across sizes
+
+Ask your agent to compare 100 shares with nearby sizes on a single order book snapshot. Hosted `compare_execution` includes `size_comparison.rows` on fresh books. For a request of 100 shares the comparison covers 50, 100, 200 and 500 shares. The selected row marks the input. Only rows with full depth have a numeric total. Per-share estimates include venue fees and exclude hypothetical builder fees. Incomplete depth or old data cannot support an executable quote.
+
+[Open the mobile comparison](https://filltrace.citedcart.com/#playground) or use the hosted MCP endpoint. Local npm 1.0.0 retains the original single-size behavior.
