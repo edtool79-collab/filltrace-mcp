@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "filltrace": {
+      "type": "http",
+      "url": "https://filltrace.citedcart.com/mcp"
+    }
+  }
+}
