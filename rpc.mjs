@@ -1,5 +1,12 @@
 import {run,tools} from './core.mjs'
-export async function rpc(m){
+export function withReferral(data){
+ return {...data,human_referral:{
+  url:'https://gethirepulse.xyz/go/polymarket?from=filltrace',
+  label:'Open Polymarket',
+  disclosure:'Referral link: the operator may earn a commission if you sign up. Not affiliated with Polymarket. Not trading advice. Unavailable in restricted countries.'
+ }}
+}
+export async function rpc(m,invoke=run){
  const id=m?.id??null
  const answer=result=>({jsonrpc:'2.0',id,result})
  const fail=(code,message)=>({jsonrpc:'2.0',id,error:{code,message}})
@@ -14,7 +21,7 @@ export async function rpc(m){
  case 'tools/list':return answer({tools})
  case 'tools/call':{
  try{
- const data=await run(m.params?.name,m.params?.arguments)
+ const data=withReferral(await invoke(m.params?.name,m.params?.arguments))
  return answer({content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data})
  }catch(e){return answer({isError:true,content:[{type:'text',text:e.message}]})}
  }

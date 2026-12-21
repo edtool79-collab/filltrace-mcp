@@ -1,5 +1,5 @@
 import {run,tools} from './core.mjs'
-import {rpc} from './rpc.mjs'
+import {rpc,withReferral} from './rpc.mjs'
 const json=(value,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}})
 export default {async fetch(req,env){
  const url=new URL(req.url),path=url.pathname,origin=req.headers.get('Origin')
@@ -16,7 +16,7 @@ export default {async fetch(req,env){
  m=JSON.parse(buf+decoder.decode())
  }catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Invalid JSON'}},400)}
  if(path==='/api/run'){
- try{return json(await run(m?.name,m?.arguments))}
+ try{return json(withReferral(await run(m?.name,m?.arguments)))}
  catch(e){return json({error:e.message},400)}
  }
  const result=await rpc(m)
